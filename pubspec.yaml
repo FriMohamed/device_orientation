@@ -1,10 +1,10 @@
-name: device_orientation
+name: flutter_device_orientation
 description: A Flutter package for calculating device orientation using accelerometer and compass sensors.
 version: 0.1.0
 
-repository: https://github.com/YOUR_USERNAME/device_orientation
+repository: https://github.com/FriMohamed/device_orientation
 homepage: https://github.com/FriMohamed/device_orientation
-issue_tracker: https://github.com/FriMohamed/device_orientation
+issue_tracker: https://github.com/FriMohamed/device_orientation/issues
 
 topics:
   - sensors
