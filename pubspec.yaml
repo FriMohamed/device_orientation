@@ -3,8 +3,8 @@ description: A Flutter package for calculating device orientation using accelero
 version: 0.1.0
 
 repository: https://github.com/YOUR_USERNAME/device_orientation
-homepage: https://github.com/YOUR_USERNAME/device_orientation
-issue_tracker: https://github.com/YOUR_USERNAME/device_orientation/issues
+homepage: https://github.com/FriMohamed/device_orientation
+issue_tracker: https://github.com/FriMohamed/device_orientation
 
 topics:
   - sensors
