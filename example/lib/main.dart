@@ -1,4 +1,4 @@
-import 'package:device_orientation/device_orientation.dart';
+import 'package:flutter_device_orientation/flutter_device_orientation.dart';
 import 'package:flutter/material.dart';
 
 void main() {
