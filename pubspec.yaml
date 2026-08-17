@@ -12,7 +12,6 @@ topics:
   - compass
   - accelerometer
   - flutter
-  - astronomy
 
 environment:
   sdk: ^3.11.4
