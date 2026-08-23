@@ -14,12 +14,10 @@ class OrientationDebugScreen extends StatefulWidget {
   const OrientationDebugScreen({super.key});
 
   @override
-  State<OrientationDebugScreen> createState() =>
-      _OrientationDebugScreenState();
+  State<OrientationDebugScreen> createState() => _OrientationDebugScreenState();
 }
 
-class _OrientationDebugScreenState
-    extends State<OrientationDebugScreen> {
+class _OrientationDebugScreenState extends State<OrientationDebugScreen> {
   late final DeviceOrientation orientation;
 
   OrientationData data = OrientationData.zero;
@@ -64,18 +62,9 @@ class _OrientationDebugScreenState
               ),
             ),
             const SizedBox(height: 40),
-            _Value(
-              name: 'YAW',
-              value: data.yaw,
-            ),
-            _Value(
-              name: 'PITCH',
-              value: data.pitch,
-            ),
-            _Value(
-              name: 'ROLL',
-              value: data.roll,
-            ),
+            _Value(name: 'YAW', value: data.yaw),
+            _Value(name: 'PITCH', value: data.pitch),
+            _Value(name: 'ROLL', value: data.roll),
           ],
         ),
       ),
@@ -87,10 +76,7 @@ class _Value extends StatelessWidget {
   final String name;
   final double value;
 
-  const _Value({
-    required this.name,
-    required this.value,
-  });
+  const _Value({required this.name, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -98,10 +84,7 @@ class _Value extends StatelessWidget {
       padding: const EdgeInsets.all(10),
       child: Text(
         '$name: ${value.toStringAsFixed(1)}°',
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 22,
-        ),
+        style: const TextStyle(color: Colors.white, fontSize: 22),
       ),
     );
   }

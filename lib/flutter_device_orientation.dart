@@ -7,7 +7,6 @@ import 'src/orientation_data.dart';
 import 'src/orientation_engine.dart';
 import 'src/sensor_service.dart';
 
-
 /// Provides processed device orientation data.
 ///
 /// [DeviceOrientation] acts as the main entry point for the orientation
@@ -23,14 +22,14 @@ import 'src/sensor_service.dart';
 /// OrientationData
 /// ```
 ///
-/// The class listens to raw accelerometer and compass data through
+/// The class listens to raw accelerometer and magnetometer data through
 /// [SensorService], passes that data to [OrientationEngine] for processing,
 /// and exposes the resulting [OrientationData] through both:
 ///
 /// - [data] for accessing the latest orientation synchronously.
 /// - [stream] for reacting to orientation changes asynchronously.
 class DeviceOrientation {
-  /// Provides raw accelerometer and compass sensor data.
+  /// Provides raw accelerometer and magnetometer sensor data.
   final SensorService _sensorService = SensorService();
 
   /// Calculates orientation from raw sensor data.
@@ -68,18 +67,16 @@ class DeviceOrientation {
   /// 2. Added to [stream] so listeners can react to the update.
   void start() {
     _sensorService.start(
-      onUpdate: (
-        AccelerometerEvent accelerometer,
-        double? heading,
-      ) {
-        final result = _engine.calculate(
-          accelerometer: accelerometer,
-          compassHeading: heading,
-        );
+      onUpdate:
+          (AccelerometerEvent accelerometer, MagnetometerEvent magnetometer) {
+            final result = _engine.calculate(
+              accelerometer: accelerometer,
+              magnetometer: magnetometer,
+            );
 
-        _data = result;
-        _controller.add(result);
-      },
+            _data = result;
+            _controller.add(result);
+          },
     );
   }
 

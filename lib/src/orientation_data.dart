@@ -15,8 +15,13 @@
 /// [roll]
 /// Rotation around the viewing direction.
 class OrientationData {
+  /// Rear-camera azimuth in degrees, normalized to `[0, 360)`.
   final double yaw;
+
+  /// Rear-camera altitude in degrees, from down (`-90`) to up (`+90`).
   final double pitch;
+
+  /// Signed rotation around the camera axis, approximately `-180` to `+180`.
   final double roll;
 
   const OrientationData({
@@ -25,9 +30,6 @@ class OrientationData {
     required this.roll,
   });
 
-  static const zero = OrientationData(
-    yaw: 0,
-    pitch: 0,
-    roll: 0,
-  );
+  /// The initial value before a valid sensor pair is available.
+  static const zero = OrientationData(yaw: 0, pitch: 0, roll: 0);
 }

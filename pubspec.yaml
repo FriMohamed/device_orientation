@@ -1,6 +1,6 @@
 name: flutter_device_orientation
-description: A Flutter package for calculating device orientation using accelerometer and compass sensors.
-version: 0.1.0
+description: Calculate the direction of a phone's rear camera using accelerometer and magnetometer sensors.
+version: 0.2.0
 
 repository: https://github.com/FriMohamed/device_orientation
 homepage: https://github.com/FriMohamed/device_orientation
@@ -9,9 +9,9 @@ issue_tracker: https://github.com/FriMohamed/device_orientation/issues
 topics:
   - sensors
   - orientation
-  - compass
   - accelerometer
-  - flutter
+  - magnetometer
+  - astronomy
 
 environment:
   sdk: ^3.11.4
@@ -21,7 +21,6 @@ dependencies:
   flutter:
     sdk: flutter
   sensors_plus: ^7.1.0
-  flutter_compass: ^0.8.1
 
 dev_dependencies:
   flutter_test:

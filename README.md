@@ -1,133 +1,94 @@
-# Device Orientation
+# flutter_device_orientation
 
-A Flutter package for calculating device orientation using the device's **accelerometer** and **compass** sensors.
+A Flutter package for calculating the Earth-relative direction in which a
+phone's rear camera is pointing. It is intended for sky maps, astronomy apps,
+camera-direction interfaces, and similar sensor-based experiences.
 
-`device_orientation` provides a simple API for reading the device's current orientation and listening to orientation changes through a stream.
+The package exposes:
 
-## Features
+- `yaw`: camera azimuth, normalized to `0 <= yaw < 360` degrees.
+- `pitch`: camera altitude, in the range `-90 <= pitch <= 90` degrees.
+- `roll`: signed phone rotation around the camera/viewing axis, approximately
+  `-180` to `+180` degrees.
 
-* 📱 Read the current device orientation.
-* 🧭 Use compass heading information.
-* 📐 Use accelerometer data to calculate device orientation.
-* 🔄 Listen to continuous orientation updates through a stream.
-* 🧩 Simple API with minimal setup.
-* ⚡ Built specifically for Flutter.
+## Conventions
 
-## Getting started
+| Value | Meaning |
+| --- | --- |
+| `yaw = 0°` | North |
+| `yaw = 90°` | East |
+| `yaw = 180°` | South |
+| `yaw = 270°` | West |
+| `pitch = -90°` | Camera points straight down |
+| `pitch = 0°` | Camera points toward the horizon |
+| `pitch = +90°` | Camera points straight up |
+| `roll = +90°` | Approximately 90° clockwise around the viewing axis |
+| `roll = -90°` | Approximately 90° counter-clockwise around the viewing axis |
 
-Add `device_orientation` to your `pubspec.yaml`:
+Yaw and pitch describe the camera direction directly. A sky map should not
+need to combine them with roll to determine where the camera is pointing.
 
-```yaml
-dependencies:
-  device_orientation: ^0.1.0
+## How it works
+
+`flutter_device_orientation` combines raw accelerometer and magnetometer data
+from `sensors_plus`. It constructs an East/North/Up basis, treats the rear
+camera as approximately the device's negative Z axis, and derives camera
+azimuth, altitude, and roll from that 3D orientation.
+
+It does not require an Android rotation-vector sensor and does not use a
+compass heading as the final camera yaw. Sensor availability and accuracy still
+depend on the physical device, calibration, motion, and magnetic environment.
+
+Azimuth is mathematically undefined while the camera points almost straight up
+or down. Near `pitch = +/-90°`, small sensor changes can therefore cause large
+yaw changes.
+
+## Installation
+
+```shell
+flutter pub add flutter_device_orientation
 ```
 
 Then import the package:
 
 ```dart
-import 'package:device_orientation/device_orientation.dart';
+import 'package:flutter_device_orientation/flutter_device_orientation.dart';
 ```
-
-Make sure the required platform permissions and sensor capabilities are available on the target device.
 
 ## Usage
 
-Create a `DeviceOrientation` instance and start listening for orientation updates:
-
 ```dart
-final orientation = DeviceOrientation();
+final deviceOrientation = DeviceOrientation();
 
-orientation.start();
+final subscription = deviceOrientation.stream.listen((orientation) {
+  final azimuth = orientation.yaw;
+  final altitude = orientation.pitch;
+  final roll = orientation.roll;
 
-orientation.stream.listen((data) {
-  print(data);
+  print('azimuth=$azimuth altitude=$altitude roll=$roll');
 });
+
+deviceOrientation.start();
+
+// Later:
+await subscription.cancel();
+deviceOrientation.dispose();
 ```
 
-You can also access the most recently calculated orientation synchronously:
+The latest value is also available synchronously through
+`deviceOrientation.data`. It is `OrientationData.zero` until the first valid
+accelerometer/magnetometer pair has been processed.
 
-```dart
-final currentOrientation = orientation.data;
-```
+See the [`example`](example/) application for a Flutter UI that displays all
+three angles.
 
-When the orientation service is no longer needed, stop it and release its resources:
+## Platform notes
 
-```dart
-orientation.stop();
-orientation.dispose();
-```
-
-### Complete example
-
-```dart
-import 'package:device_orientation/device_orientation.dart';
-
-void main() {
-  final orientation = DeviceOrientation();
-
-  orientation.start();
-
-  orientation.stream.listen((data) {
-    print(data);
-  });
-
-  // Access the latest value at any time.
-  print(orientation.data);
-}
-```
-
-
-### `SensorService`
-
-Responsible for collecting raw sensor data from:
-
-* Accelerometer
-* Compass
-
-It does not perform orientation calculations.
-
-### `OrientationEngine`
-
-Receives the raw sensor data and calculates the resulting orientation.
-
-### `DeviceOrientation`
-
-Provides the public API of the package.
-
-It connects the sensor service and orientation engine and exposes the calculated result through:
-
-* `data` — the latest orientation.
-* `stream` — continuous orientation updates.
-
-## Platform support
-
-The package depends on device sensors, so behavior depends on the sensors available on the target device.
-
-| Platform | Support                    |
-| -------- | -------------------------- |
-| Android  | ✅                          |
-| iOS      | ✅                          |
-| Web      | ⚠️ Sensor support may vary |
-| Windows  | ⚠️ Sensor support may vary |
-| macOS    | ⚠️ Sensor support may vary |
-| Linux    | ⚠️ Sensor support may vary |
-
-For mobile applications, testing on a physical device is recommended because sensor availability and behavior can differ between devices.
-
-## Example
-
-A complete example application is available in the [`example/`](example/) directory.
-
-The example demonstrates how to:
-
-1. Create a `DeviceOrientation` instance.
-2. Start sensor collection.
-3. Listen for orientation updates.
-4. Display the calculated orientation.
-5. Stop and dispose of the service.
+The underlying sensor plugin supports mobile and other platforms to differing
+degrees. Test on the physical target devices, particularly for applications
+that depend on magnetic accuracy. Nearby metal, magnets, and device calibration
+can affect readings.
 
 ## License
 
-This package is licensed under the MIT License.
-
-See the [LICENSE](LICENSE) file for details.
+MIT. See [LICENSE](LICENSE).
